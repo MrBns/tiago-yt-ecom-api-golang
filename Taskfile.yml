@@ -1,0 +1,28 @@
+# https://taskfile.dev
+
+version: "3"
+
+vars:
+  DB_STRING: Hello, World!
+  MIGRATION_DIR:
+  DB_NAME:
+
+env:
+  GOOSE_DRIVER: postgres
+  GOOSE_DBSTRING: "host=localhost user=bns password=4q%%S2N dbname=ecom sslmode=disable"
+  GOOSE_MIGRATION_DIR: "./internal/adapters/postgresql/migrations"
+
+tasks:
+  default:
+    cmds:
+      - go run ./cmd
+    silent: true
+
+  # goose
+  goose-up:
+    cmds:
+      - goose up
+
+  goose:
+    cmds:
+      - goose {{.CLI_ARGS}}
